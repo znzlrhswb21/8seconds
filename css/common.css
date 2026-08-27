@@ -1,0 +1,67 @@
+/* =============================
+   [웹폰트 로드]
+   Pretendard + Noto Sans KR
+   ============================= */
+
+/* Pretendard (가변 폰트 포함) */
+@import url("https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css");
+
+/* Noto Sans KR (굵기 다양) */
+@import url("https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700;900&display=swap");
+
+
+/* =============================
+   [기본 리셋 & 공통 설정]
+   ============================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+.container {
+  width: 100%;
+  max-width: 1920px;
+  margin: 0 auto;
+}
+
+ul, ol, li {
+  list-style: none;
+  text-decoration: none;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+html, body {
+  height: 100%;
+  font-family: 'Noto Sans KR', 'Pretendard', 'Inter', sans-serif;
+  color: #111;
+  background-color: #fff;
+  line-height: 1.4;
+  -webkit-text-size-adjust: 100%; /* 모바일 폰트 자동확대 방지 */
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+/* =============================
+   [특정 영역만 Pretendard 우선]
+   ============================= */
+/* 예: 제목이나 버튼 등에 프리텐다드 우선 적용하고 싶을 때 */
+h1, h2, h3, h4, h5, h6,
+button,
+.nav a,
+.section-title {
+  font-family: 'Pretendard', 'Noto Sans KR', 'Inter', sans-serif;
+  font-weight: 700;
+}

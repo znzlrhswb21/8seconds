@@ -1,0 +1,746 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="8 seconds 반응형 쇼핑몰 UI 클론 — 카드 슬라이더, 룩북 캐러셀, Trend Now, 모바일 슬라이드 메뉴 등을 포함한 프론트엔드 포트폴리오 프로젝트">
+    <meta name="theme-color" content="#111111">
+    <title>8 seconds</title>
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='12' fill='%23e6362b'/%3E%3Ctext x='32' y='44' font-family='Arial, sans-serif' font-size='36' font-weight='800' fill='%23fff' text-anchor='middle'%3E8%3C/text%3E%3C/svg%3E">
+    <link rel="stylesheet" href="./css/common.css">
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+    <header>
+        <nav class="util-nav">
+            <button type="button" class="menu-toggle" aria-label="전체 메뉴 열기" aria-expanded="false" aria-controls="mobileNav">
+                <span></span><span></span><span></span>
+            </button>
+            <div class="iogo"><a href="#" aria-label="8 seconds 홈으로"><img src="./images/BDMA07A01_KOR_20240311173708_PC.png" alt="8 seconds"></a></div>
+            <ul class="icon-nav">
+                <li class="login-icon"><a href="#" aria-label="로그인"><img src="./images/basic-ui_17055302.svg" alt=""></a></li>
+                <li class="ball-icon"><a href="#" aria-label="알림"><img src="./images/basic-ui_17055309.svg" alt=""></a></li>
+                <li class="peopel-icon"><a href="#" aria-label="마이페이지"><img src="./images/basic-ui_17055330.svg" alt=""></a></li>
+                <li class="bag-icon"><a href="#" aria-label="장바구니"><img src="./images/basic-ui_17055324.svg" alt=""></a></li>
+            </ul>
+        </nav>
+    </header>
+    <nav class="gnb">
+        <div class="gnb-inner">
+            <ul class="cate-list">
+                <li><a href="#">여성</a></li>
+                <li><a href="#">남성</a></li>
+                <li><a href="#">백&슈즈</a></li>
+                <li><a href="#">럭셔리</a></li>
+                <li><a href="#">아울렛</a></li>
+                <li><a href="#">신상품</a></li>
+                <li><a href="#">기획전</a></li>
+            </ul>
+            <form class="search" role="search">
+                <input type="search" placeholder="검색어를 입력하세요." aria-label="검색어 입력" />
+                <button type="submit" aria-label="검색">
+                    <!-- 돋보기 SVG -->
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2" />
+                        <path d="M20 20l-3.5-3.5" fill="none" stroke="currentColor" stroke-width="2"
+                            stroke-linecap="round" />
+                    </svg>
+                </button>
+            </form>
+        </div>
+    </nav>
+
+    <div class="mobile-nav-overlay" id="mobileNavOverlay"></div>
+    <aside class="mobile-nav" id="mobileNav" aria-hidden="true">
+        <div class="mobile-nav__head">
+            <span class="mobile-nav__title">MENU</span>
+            <button type="button" class="mobile-nav__close" aria-label="메뉴 닫기">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" />
+                </svg>
+            </button>
+        </div>
+        <ul class="mobile-nav__list">
+            <li><a href="#">여성</a></li>
+            <li><a href="#">남성</a></li>
+            <li><a href="#">백&슈즈</a></li>
+            <li><a href="#">럭셔리</a></li>
+            <li><a href="#">아울렛</a></li>
+            <li><a href="#">신상품</a></li>
+            <li><a href="#">기획전</a></li>
+        </ul>
+    </aside>
+
+    <div class="container">
+        <section class="card-slider">
+
+            <div class="viewport" id="cardViewport">
+                <ul class="track">
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_1.jpg" alt="미리 준비하는 9월 가을 개강룩">
+                            <div class="caption">
+                                <h3>미리 준비하는 9월 가을 개강룩</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_2.jpg" alt="지금 하기 좋은 레이어드">
+                            <div class="caption">
+                                <h3>지금 하기 좋은 레이어드</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_3.jpg" alt="추워지는 계절의 경계에서">
+                            <div class="caption">
+                                <h3>추워지는 계절의 경계에서</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_4.jpg" alt="지금, 딱 걸치기 좋은 옷">
+                            <div class="caption">
+                                <h3>지금, 딱 걸치기 좋은 옷</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_5.jpg" alt="하이틴은 지금">
+                            <div class="caption">
+                                <h3>하이틴은 지금</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_6.jpg" alt="Edition 8 Collection">
+                            <div class="caption">
+                                <h3>Edition 8 Collection</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_7.jpg" alt="자유의 질주">
+                            <div class="caption">
+                                <h3>자유의 질주</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_8.jpg" alt="오피스웨어의 새로운 기준">
+                            <div class="caption">
+                                <h3>오피스웨어의 새로운 기준</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_9.jpg" alt="여름의 한가운데에서">
+                            <div class="caption">
+                                <h3>여름의 한가운데에서</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_10.jpg" alt="여름에 느끼는 로맨틱함">
+                            <div class="caption">
+                                <h3>여름에 느끼는 로맨틱함</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_11.jpg" alt="그 남자의 여름 옷장">
+                            <div class="caption">
+                                <h3>그 남자의 여름 옷장</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_12.jpg" alt="비와 함께 완성되는 룩">
+                            <div class="caption">
+                                <h3>비와 함께 완성되는 룩</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_13.jpg" alt="편안함이 가득한 우리의 집">
+                            <div class="caption">
+                                <h3>편안함이 가득한 우리의 집</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_14.jpg" alt="WOODZ's 2nd DROP">
+                            <div class="caption">
+                                <h3>WOODZ's 2nd DROP</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_15.jpg" alt="WOODZ's 1st DROP.">
+                            <div class="caption">
+                                <h3>WOODZ's 1st DROP.</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_16.jpg" alt="엔하이픈 선우의 여름 기록 vol.3">
+                            <div class="caption">
+                                <h3>엔하이픈 선우의 여름 기록 vol.3</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_17.jpg" alt="엔하이픈 선우의 여름 기록 vol.2">
+                            <div class="caption">
+                                <h3>엔하이픈 선우의 여름 기록 vol.2</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_18.jpg" alt="엔하이픈 선우의 여름 기록 vol.1">
+                            <div class="caption">
+                                <h3>엔하이픈 선우의 여름 기록 vol.1</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_19.jpg" alt="데님 핏가이드 나에게 딱 어울리는 핏 찾기">
+                            <div class="caption">
+                                <h3>데님 핏가이드 나에게 딱 어울리는 핏 찾기</h3>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="card">
+                        <a href="#">
+                            <img src="./images/card_20.jpg" alt="매일 입고싶은 매일 슬랙스">
+                            <div class="caption">
+                                <h3>매일 입고싶은 매일 슬랙스</h3>
+                            </div>
+                        </a>
+                    </li>
+
+
+                </ul>
+            </div>
+            <div class="progressbar">
+                <div class="progress"></div>
+            </div>
+
+            <div class="controls">
+                <button type="button" class="nav prev" aria-label="이전">‹</button>
+                <button type="button" class="nav next" aria-label="다음">›</button>
+            </div>
+
+        </section>
+
+        <section class="promotion-links" aria-labelledby="promo-heading">
+            <h2 id="promo-heading" class="sr-only">기획전 바로가기</h2>
+
+            <nav aria-label="기획전 링크">
+                <ul class="topic-pills" id="topicPillsList">
+                    <li><a href="#trend"><img src="./images/link_1.png" alt="" loading="lazy">Edition 8 Collection</a></li>
+                    <li><a href="#padding"><img src="./images/link_2.png" alt="" loading="lazy">함께라서 더 따뜻해</a></li>
+                    <li><a href="#bag"><img src="./images/link_3.png" alt="" loading="lazy">추워지는 계절의 경계에서</a></li>
+                    <li><a href="#kids"><img src="./images/link_4.png" alt="" loading="lazy">주목할 아이템</a></li>
+                    <li><a href="#beauty"><img src="./images/link_5.png" alt="" loading="lazy">지금, 딱 걸치기 좋은 옷</a></li>
+                    <li><a href="#challenge"><img src="./images/link_6.png" alt="" loading="lazy">스타일링</a></li>
+                    <li><a href="#coupon"><img src="./images/link_8.gif" alt="" loading="lazy">SSF SHOP 포인트</a></li>
+                    <li><a href="#light"><img src="./images/link_9.gif" alt="" loading="lazy">하이틴은 지금</a></li>
+                </ul>
+                <button type="button" class="topic-pills__more" id="topicPillsMore" aria-expanded="false" aria-controls="topicPillsList">
+                    <span>더보기</span>
+                    <svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true">
+                        <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
+                    </svg>
+                </button>
+            </nav>
+        </section>
+
+        <!-- 브랜드 컬렉션 슬라이드 -->
+        <section class="brand-carousel">
+            <div class="viewport">
+                <div class="track">
+
+                    <!-- 세트 1 -->
+                    <div class="brand-set">
+                        <div class="brand-main">
+                            <img src="./images/brand_1.jpg" alt="브랜드 이미지 1" loading="lazy">
+                            <span class="brand-label">Look 1</span>
+                        </div>
+                        <div class="brand-products">
+                            <div class="brand-item"><img src="./images/brand_1-1.jpg" alt="" loading="lazy">
+                                <div class="info">
+                                    <p class="brand">8 seconds</p>
+                                    <p class="name">하이넥 레더 퀄팅 블루종</p>
+                                    <p class="price"><span class="sale">20%</span><span class="final">39,900</span><span
+                                            class="origin">49,900</span></p><button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                                </div>
+                            </div>
+                            <div class="brand-item"><img src="./images/brand_1-2.jpg" alt="" loading="lazy">
+                                <div class="info">
+                                    <p class="brand">8 seconds</p>
+                                    <p class="name">스프라이트 패턴 셔츠</p>
+                                    <p class="price"><span class="sale">10%</span><span class="final">62,100</span><span
+                                            class="origin">69,000</span></p><button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                                </div>
+                            </div>
+                            <div class="brand-item"><img src="./images/brand_1-3.jpg" alt="" loading="lazy">
+                                <div class="info">
+                                    <p class="brand">8 seconds</p>
+                                    <p class="name">비조 플리츠 미니 스커트</p>
+                                    <p class="price"><span class="sale">15%</span><span
+                                            class="final">169,150</span><span class="origin">199,000</span></p><button
+                                        class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 세트 2 -->
+                    <div class="brand-set">
+                        <div class="brand-main">
+                            <img src="./images/brand_2.jpg" alt="브랜드 이미지 2" loading="lazy">
+                            <span class="brand-label">Look 2</span>
+                        </div>
+                        <div class="brand-products">
+                            <div class="brand-item"><img src="./images/brand_2-1.jpg" alt="" loading="lazy">
+                                <div class="info">
+                                    <p class="brand">8 seconds</p>
+                                    <p class="name">스트레이트 슬랙스</p>
+                                    <p class="price"><span class="sale">10%</span><span class="final">53,100</span><span
+                                            class="origin">59,000</span></p><button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                                </div>
+                            </div>
+                            <div class="brand-item"><img src="./images/brand_2-2.jpg" alt="" loading="lazy">
+                                <div class="info">
+                                    <p class="brand">8 seconds</p>
+                                    <p class="name">레이어드 칼라 티셔츠</p>
+                                    <p class="price"><span class="sale">10%</span><span class="final">89,100</span><span
+                                            class="origin">99,000</span></p><button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                                </div>
+                            </div>
+                            <div class="brand-item"><img src="./images/brand_2-3.jpg" alt="" loading="lazy">
+                                <div class="info">
+                                    <p class="brand">8 seconds</p>
+                                    <p class="name">니트 랩스커트</p>
+                                    <p class="price"><span class="sale">10%</span><span class="final">35,100</span><span
+                                            class="origin">39,000</span></p><button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 세트 3 -->
+                    <div class="brand-set">
+                        <div class="brand-main">
+                            <img src="./images/brand_3.jpg" alt="브랜드 이미지 3" loading="lazy">
+                            <span class="brand-label">Look 3</span>
+                        </div>
+                        <div class="brand-products">
+                            <div class="brand-item"><img src="./images/brand_3-1.jpg" alt="" loading="lazy">
+                                <div class="info">
+                                    <p class="brand">8 seconds</p>
+                                    <p class="name">골지 양말</p>
+                                    <p class="price"><span class="sale">10%</span><span class="final">80,100</span><span
+                                            class="origin">89,000</span></p><button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                                </div>
+                            </div>
+                            <div class="brand-item"><img src="./images/brand_3-2.jpg" alt="" loading="lazy">
+                                <div class="info">
+                                    <p class="brand">8 seconds</p>
+                                    <p class="name">아가일 풀오버</p>
+                                    <p class="price"><span class="sale">20%</span><span class="final">39,200</span><span
+                                            class="origin">49,000</span></p><button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                                </div>
+                            </div>
+                            <div class="brand-item"><img src="./images/brand_3-13.jpg" alt="" loading="lazy">
+                                <div class="info">
+                                    <p class="brand">8 seconds</p>
+                                    <p class="name">벨벳터치 버뮤다 팬츠</p>
+                                    <p class="price">
+                                        <span class="sale">15%</span><span class="final">109,650</span><span
+                                            class="origin">129,000</span>
+                                    </p><button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- 하단 네비 -->
+            <div class="brand-controls">
+  <button class="nav prev" aria-label="이전">
+    <svg width="18" height="18" viewBox="0 0 24 24">
+      <path d="M15 6l-6 6 6 6" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+
+  <div class="page"><strong>1</strong> / 3</div>
+
+  <button class="nav next" aria-label="다음">
+    <svg width="18" height="18" viewBox="0 0 24 24">
+      <path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+  </button>
+            </div>
+        </section>
+
+        <!-- Trend Now / Wonderplace-like -->
+        <section class="tn-section" aria-labelledby="tn-title">
+            <div class="tn-head">
+                <!-- <h2 id="tn-title" class="tn-title">TREND NOW</h2> -->
+
+                <div class="tn-tabs-wrap">
+                    <ul class="tn-tabs" role="tablist">
+                        <li><button class="tn-tab is-active" type="button" role="tab" aria-selected="true"
+                                data-tab="0"># 8 seconds ~40%</button></li>
+                        <li><button class="tn-tab" type="button" role="tab" data-tab="1"># autumn ITEM</button></li>
+                        <li><button class="tn-tab" type="button" role="tab" data-tab="2"># Good SET</button>
+                        </li>
+                    </ul>
+
+
+                </div>
+            </div>
+
+            <div class="tn-viewport" id="tnViewport" tabindex="0">
+                <ul class="tn-row">
+                    <!-- 카드 1 -->
+                    <li class="tn-card">
+                        <a class="tn-link" href="#">
+                            <div class="tn-thumb">
+                                <img data-key="main" src="./images/sub-img_1.jpg" alt="" loading="lazy">
+                                <span class="tn-badge">1+1</span>
+                                <!-- 하트: brand-carousel과 동일 UX(빈→채움) -->
+                                <button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                            </div>
+                            <div class="tn-info">
+                                <p class="tn-brand"></p>
+                                <p class="tn-name"></p>
+                                <p class="tn-price">
+                                    <span class="tn-sale"></span>
+                                    <span class="tn-final"></span>
+                                    <span class="tn-origin"></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+
+                    <!-- 카드 2 -->
+                    <li class="tn-card">
+                        <a class="tn-link" href="#">
+                            <div class="tn-thumb">
+                                <img data-key="main" src="./images/sub-img_2.jpg" alt="" loading="lazy">
+                                <span class="tn-badge">1+1</span>
+                                <button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                            </div>
+                            <div class="tn-info">
+                                <p class="tn-brand"></p>
+                                <p class="tn-name"></p>
+                                <p class="tn-price">
+                                    <span class="tn-sale"></span>
+                                    <span class="tn-final"></span>
+                                    <span class="tn-origin"></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+
+                    <!-- 카드 3 -->
+                    <li class="tn-card">
+                        <a class="tn-link" href="#">
+                            <div class="tn-thumb">
+                                <img data-key="main" src="./images/sub-img_3.jpg" alt="" loading="lazy">
+                                <span class="tn-badge tn-badge--set">SET</span>
+                                <button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                            </div>
+                            <div class="tn-info">
+                                <p class="tn-brand"></p>
+                                <p class="tn-name"></p>
+                                <p class="tn-price">
+                                    <span class="tn-sale"></span>
+                                    <span class="tn-final"></span>
+                                    <span class="tn-origin"></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+
+                    <!-- 카드 4 -->
+                    <li class="tn-card">
+                        <a class="tn-link" href="#">
+                            <div class="tn-thumb">
+                                <img data-key="main" src="./images/sub-img_4.jpg" alt="" loading="lazy">
+                                <span class="tn-badge tn-badge--set">SET</span>
+                                <button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                            </div>
+                            <div class="tn-info">
+                                <p class="tn-brand"></p>
+                                <p class="tn-name"></p>
+                                <p class="tn-price">
+                                    <span class="tn-sale"></span>
+                                    <span class="tn-final"></span>
+                                    <span class="tn-origin"></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+
+                    <li class="tn-card">
+                        <a class="tn-link" href="#">
+                            <div class="tn-thumb">
+                                <img data-key="main" src="./images/sub-img_4.jpg" alt="" loading="lazy">
+                                <span class="tn-badge tn-badge--set">SET</span>
+                                <button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                            </div>
+                            <div class="tn-info">
+                                <p class="tn-brand"></p>
+                                <p class="tn-name"></p>
+                                <p class="tn-price">
+                                    <span class="tn-sale"></span>
+                                    <span class="tn-final"></span>
+                                    <span class="tn-origin"></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="tn-card">
+                        <a class="tn-link" href="#">
+                            <div class="tn-thumb">
+                                <img data-key="main" src="./images/sub-img_4.jpg" alt="" loading="lazy">
+                                <span class="tn-badge tn-badge--set">SET</span>
+                                <button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                            </div>
+                            <div class="tn-info">
+                                <p class="tn-brand"></p>
+                                <p class="tn-name"></p>
+                                <p class="tn-price">
+                                    <span class="tn-sale"></span>
+                                    <span class="tn-final"></span>
+                                    <span class="tn-origin"></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="tn-card">
+                        <a class="tn-link" href="#">
+                            <div class="tn-thumb">
+                                <img data-key="main" src="./images/sub-img_4.jpg" alt="" loading="lazy">
+                                <span class="tn-badge tn-badge--set">1+1</span>
+                                <button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                            </div>
+                            <div class="tn-info">
+                                <p class="tn-brand"></p>
+                                <p class="tn-name"></p>
+                                <p class="tn-price">
+                                    <span class="tn-sale"></span>
+                                    <span class="tn-final"></span>
+                                    <span class="tn-origin"></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                    <li class="tn-card">
+                        <a class="tn-link" href="#">
+                            <div class="tn-thumb">
+                                <img data-key="main" src="./images/sub-img_4.jpg" alt="" loading="lazy">
+                                <span class="tn-badge tn-badge--set">1+1</span>
+                                <button class="heart" type="button" aria-label="찜하기" aria-pressed="false">♡</button>
+                            </div>
+                            <div class="tn-info">
+                                <p class="tn-brand"></p>
+                                <p class="tn-name"></p>
+                                <p class="tn-price">
+                                    <span class="tn-sale"></span>
+                                    <span class="tn-final"></span>
+                                    <span class="tn-origin"></span>
+                                </p>
+                            </div>
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="belt3">
+            <!-- 위: 좌 -->
+            <div class="belt" data-dir="-1" data-speed="30">
+                <div class="track5">
+                    <img src="./images/logo_b.png" alt="brand" loading="lazy">
+                </div>
+            </div>
+            <!-- 가운데: 우 -->
+            <div class="belt belt--dark" data-dir="1" data-speed="35">
+                <div class="track5">
+                    <img class="size" src="./images/logo-white.svg" alt="brand">
+                </div>
+            </div>
+            <!-- 아래: 좌 -->
+            <div class="belt" data-dir="-1" data-speed="40">
+                <div class="track5">
+                    <img src="./images/logo_b.png" alt="brand">
+                </div>
+            </div>
+        </section>
+
+        <section class="lp-collage" aria-labelledby="lpCollageTitle">
+            <!-- <h2 id="lpCollageTitle" class="lp-collage__sr">Lookbook</h2> -->
+
+            <!-- A: 좌측 큰(2행) -->
+            <figure class="lp-collage__item lp-collage__item--a">
+                <video class="lp-collage__media" muted playsinline preload="metadata" poster="./videos/videos_1-1.jpg">
+                    <source src="./videos/videos_1.mp4" type="video/mp4">
+
+                </video>
+            </figure>
+
+            <!-- B -->
+            <figure class="lp-collage__item lp-collage__item--b">
+                <video class="lp-collage__media" muted playsinline preload="metadata" poster="./videos/videos_2-1.jpg">
+                    <source src="./videos/videos_2.mp4" type="video/mp4">
+                </video>
+            </figure>
+
+            <!-- C -->
+            <figure class="lp-collage__item lp-collage__item--c">
+                <video class="lp-collage__media" muted playsinline preload="metadata" poster="./videos/videos_3-1.jpg">
+                    <source src="./videos/videos_3.mp4" type="video/mp4">
+                </video>
+            </figure>
+
+            <!-- D: 중우 큰(2행) -->
+            <figure class="lp-collage__item lp-collage__item--d">
+                <video class="lp-collage__media" muted playsinline preload="metadata" poster="./videos/videos_4-1.jpg">
+                    <source src="./videos/videos_4.mp4" type="video/mp4">
+                </video>
+            </figure>
+
+            <!-- E -->
+            <figure class="lp-collage__item lp-collage__item--e">
+                <video class="lp-collage__media" muted playsinline preload="metadata" poster="./videos/videos_5-1.jpg">
+                    <source src="./videos/videos_5.mp4" type="video/mp4">
+                </video>
+            </figure>
+
+            <!-- F -->
+            <figure class="lp-collage__item lp-collage__item--f">
+                <video class="lp-collage__media" muted playsinline preload="metadata" poster="./videos/videos_6-1.jpg">
+                    <source src="./videos/videos_6.mp4" type="video/mp4">
+                </video>
+            </figure>
+        </section>
+
+        <!-- ===== Pre-Footer Section ===== -->
+        <section class="pre-footer">
+            <div class="pf-inner">
+
+                <!-- Notice -->
+                <h2 class="pf-title">Notice</h2>
+                <div class="pf-notice-grid">
+                    <!-- col 1 -->
+                    <ul class="notice-col">
+                        <li class="notice-item">
+                            <span class="badge">홍대</span>
+                            <a href="#" class="item-title">8 seconds 기획전 채용 공고</a>
+                            <time class="item-date">2025.10.06</time>
+                        </li>
+                        <li class="notice-item">
+                            <span class="badge">홍대</span>
+                            <a href="#" class="item-title">2025 추석 연휴 8 seconds 홍대/춘천/논산/대치 이용 안내 (10/03 ~ 10/09)</a>
+                            <time class="item-date">2025.09.04</time>
+                        </li>
+                    </ul>
+
+                    <!-- col 2 -->
+                    <ul class="notice-col">
+                        <li class="notice-item">
+                            <span class="badge">부산</span>
+                            <a href="#" class="item-title">2025 추석 연휴 8 seconds 부산 운영 안내 (10/03 - 10/09)</a>
+                            <time class="item-date">2025.09.06</time>
+                        </li>
+                        <li class="notice-item">
+                            <span class="badge">홍대</span>
+                            <a href="#" class="item-title">8 seconds 홍대·춘천·논산·대치 9월 프로그램 모아보기</a>
+                            <time class="item-date">2025.08.30</time>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- CTA cards -->
+                <div class="pf-cta">
+                    <a class="cta-card cta-news" href="#">
+                        <span class="cta-kicker">소식/이벤트</span>
+                        <strong class="cta-title">8 seconds의 다양한 소식과 이벤트를 확인하세요.</strong>
+                        <span class="cta-corner" aria-hidden="true"></span>
+                    </a>
+
+                    <a class="cta-card cta-cal" href="#">
+                        <span class="cta-kicker">캘린더</span>
+                        <strong class="cta-title">8 seconds의 월간일정을 안내드립니다.</strong>
+                        <span class="cta-corner" aria-hidden="true"></span>
+                    </a>
+                </div>
+
+            </div>
+        </section>
+
+
+<!-- ===== Footer : 8 seconds (if(kakao) 2025 ref.) ===== -->
+<footer class="footer-8s" role="contentinfo">
+  <!-- 상단 링크 바 -->
+  <div class="fbar">
+    <nav class="fbar-links" aria-label="푸터 링크">
+      <a href="#">개인정보 처리방침</a>
+      <a href="#">지난 행사 보기</a>
+      <a href="#">@8seconds</a>
+    </nav>
+
+    <button class="fbar-top" type="button" aria-label="맨 위로">
+      <!-- round up-arrow -->
+      <svg viewBox="0 0 24 24" width="40" height="40" aria-hidden="true">
+        <circle cx="12" cy="12" r="11" fill="currentColor" opacity=".16"/>
+        <path d="M7 13l5-5 5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <!-- 고정 워드마크 (움직이지 않음) -->
+  <div class="f-hero" aria-hidden="true">
+    <div class="f-rail">
+      <span class="f-word">8&nbsp;seconds</span>
+      <!-- 필요하면 옆에 장식 배지 추가(이미지/원형 등) -->
+      <!-- <img src="/img/badge1.svg" alt="" class="f-badge"> -->
+    </div>
+  </div>
+</footer>
+
+    </div>
+
+    <script src="./js/main.js" defer></script>
+</body>
+
+</html>
